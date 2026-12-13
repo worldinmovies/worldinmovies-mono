@@ -26,14 +26,7 @@ class Consumer(AsyncWebsocketConsumer):
     async def connect(self):
         await self.channel_layer.group_add(self.groupId, self.channel_name)
         await self.accept()
-        for log in (Log.objects.filter(type='log')
-                    .order_by('timestamp')
-                    .limit(1000)
-                    .only('timestamp', 'message')):
-            event = f"{log.timestamp.isoformat()} - TMDB - {log.message}"
-            await self.send(text_data=event)
-        else:
-            await self.send_data("Connected")
+        await self.send_data("Connected")
 
     async def disconnect(self, close_code):
         await self.channel_layer.group_discard(self.groupId, self.channel_name)
