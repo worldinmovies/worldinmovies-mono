@@ -149,7 +149,7 @@ if environment == 'docker' or environment == 'localhost':
             username=mongo_user,
             password=mongo_pass,
             db='tmdb',
-            authSource='admin',
+            authSource='tmdb',
             serverSelectionTimeoutMS=3000
         )
 else:
