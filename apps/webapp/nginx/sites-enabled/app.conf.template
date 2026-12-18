@@ -22,7 +22,7 @@ server {
 
     server_name worldinmovies.labb.site *.worldinmovies.labb.site www.worldinmovies.labb.site;
 
-    add_header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://image.tmdb.org; font-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none';" always;
+    add_header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://image.tmdb.org https://flagcdn.com; font-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none';" always;
 
   charset utf-8;
 
