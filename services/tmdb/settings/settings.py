@@ -143,13 +143,15 @@ if environment == 'docker' or environment == 'localhost':
         mongo_url = os.environ.get('MONGO_URL', 'mongo')
         mongo_user = os.environ.get('MONGO_USER', 'seppa')
         mongo_pass = os.environ['MONGO_PASSWORD']
+        # CI integration tests use test MongoDB with users in 'admin' database
+        auth_source = os.environ.get('MONGO_AUTH_SOURCE', 'tmdb')
         mongoengine.connect(
             host=mongo_url,
             port=27017,
             username=mongo_user,
             password=mongo_pass,
             db='tmdb',
-            authSource='tmdb',
+            authSource=auth_source,
             serverSelectionTimeoutMS=3000
         )
 else:
