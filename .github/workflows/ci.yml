@@ -368,6 +368,7 @@ jobs:
       env:
         TMDB_IMAGE: seppaleinen/worldinmovies_tmdb:ci-local
         WEBAPP_IMAGE: seppaleinen/worldinmovies_webapp:ci-local
+        MONGO_AUTH_SOURCE: admin
       run: |
         ADMIN_KEY=$(uuidgen)
         MEILI_KEY=$(openssl rand -hex 16)

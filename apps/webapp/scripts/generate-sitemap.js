@@ -77,7 +77,7 @@ function buildMongoUri() {
 
   const auth = pass ? `${encodeURIComponent(user)}:${encodeURIComponent(pass)}@` : "";
   const host = rawUrl.includes(":") ? rawUrl : `${rawUrl}:${MONGO_PORT}`;
-  return `mongodb://${auth}${host}/${MONGO_DB}?authSource=admin&serverSelectionTimeoutMS=5000`;
+  return `mongodb://${auth}${host}/${MONGO_DB}?authSource=tmdb&serverSelectionTimeoutMS=5000`;
 }
 
 function fetchMovieIds(uri) {
