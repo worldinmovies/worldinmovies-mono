@@ -45,7 +45,10 @@ USER appuser
 EXPOSE 80
 
 # Admin password is supplied at runtime via the ADMIN_PASSWORD env var (sourced
-# from a Kubernetes Secret by the chart). If set, the entrypoint writes .htpasswd
-# from it; otherwise no basic-auth password is configured for /admin.
+# from a Kubernetes Secret by the chart). If set, the entrypoint writes an apr1
+# hash into the writable /opt/webapp/run/.htpasswd; if empty/unset it creates an
+# empty file so /admin returns 401 (lockdown) instead of 500. The file lives in
+# /opt/webapp/run (appuser-owned) — NOT /etc/nginx/.htpasswd, which is root-owned
+# and made the old symlink fail, crash-looping the container on every start.
 
-ENTRYPOINT ["sh", "-c", "if [ -n \"$ADMIN_PASSWORD\" ]; then printf 'admin:%s\\n' \"$(openssl passwd -apr1 \"$ADMIN_PASSWORD\")\" > /opt/webapp/run/.htpasswd && ln -sf /opt/webapp/run/.htpasswd /etc/nginx/.htpasswd; fi && envsubst '$TMDB_UPSTREAM' < /etc/nginx/conf.d/default.conf.template > /opt/webapp/run/default.conf && exec nginx -g 'daemon off;'"]
+ENTRYPOINT ["sh", "-c", "if [ -n \"$ADMIN_PASSWORD\" ]; then printf 'admin:%s\\n' \"$(openssl passwd -apr1 \"$ADMIN_PASSWORD\")\" > /opt/webapp/run/.htpasswd; else : > /opt/webapp/run/.htpasswd; fi && envsubst '$TMDB_UPSTREAM' < /etc/nginx/conf.d/default.conf.template > /opt/webapp/run/default.conf && exec nginx -g 'daemon off;'"]
